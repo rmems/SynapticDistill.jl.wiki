@@ -1,5 +1,9 @@
 # SynapticDistill.jl
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Modular online training for spiking neural networks in Julia — E-prop, OTTT, and more.**
 
 **Version:** 0.2.0 | **Julia:** 1.8+ (CI: 1.12) | **License:** MIT OR Apache-2.0

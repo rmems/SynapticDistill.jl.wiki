@@ -1,5 +1,9 @@
 # Overview
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Wiki map for **Limen-Neural/SynapticDistill.jl**, grounded in package `main` @ `e986a66` (v0.2.0).
 
 **Devin DeepWiki** (structure reference, same commit):  

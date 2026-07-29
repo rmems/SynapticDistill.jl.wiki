@@ -1,5 +1,9 @@
 # Learning Rules
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ## Exported symbols
 
 Public training entry: `train_step!(…; rule=:eprop | :ottt)`.
