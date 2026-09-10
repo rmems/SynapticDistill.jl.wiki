@@ -68,7 +68,7 @@ mse_loss(output) = sum(output.logits .^ 2)
 model, state = train_step!(model, batch, mse_loss; forward_fn=model_step, rule=:eprop)
 ```
 
-See [`examples/pure_snn_training.jl`](https://github.com/Limen-Neural/SynapticDistill.jl/blob/main/examples/pure_snn_training.jl).
+See [`examples/pure_snn_training.jl`](https://github.com/rmems/SynapticDistill.jl/blob/main/examples/pure_snn_training.jl).
 
 ## License
 

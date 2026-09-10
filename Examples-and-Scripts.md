@@ -21,7 +21,7 @@ julia --project=. examples/pure_snn_training.jl
 |------|------|
 | `scripts/spikenaut_train.jl` | Standalone LIF / online loop sketch + **Q8.8 `.mem` export helpers** for FPGA |
 
-Script-level export is **not** the library public API — prefer [silicon-bridge](https://github.com/Limen-Neural/silicon-bridge) for production FPGA packaging.
+Script-level export is **not** the library public API — prefer [silicon-bridge](https://github.com/rmems/silicon-bridge) for production FPGA packaging.
 
 ## Related
 

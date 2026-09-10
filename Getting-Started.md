@@ -8,7 +8,7 @@
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/Limen-Neural/SynapticDistill.jl")
+Pkg.add(url="https://github.com/rmems/SynapticDistill.jl")
 ```
 
 From a clone:

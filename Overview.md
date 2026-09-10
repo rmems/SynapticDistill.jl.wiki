@@ -4,9 +4,9 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **Limen-Neural/SynapticDistill.jl**, grounded in package `main` @ `e986a66` (v0.2.0).
+Wiki map for **rmems/SynapticDistill.jl** (transferred from Limen-Neural), grounded in package `main` @ `e986a66` (v0.2.0).
 
-**Devin DeepWiki** (structure reference, same commit):  
+**Devin DeepWiki** (historical Limen-Neural snapshot, same commit — not the live GitHub wiki):  
 https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SynapticDistill.jl?branch=main  
 
 DeepWiki: 28 pages, generated 2026-07-26, locale `en`.

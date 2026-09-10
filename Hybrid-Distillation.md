@@ -20,7 +20,7 @@ loss_fn = output -> cross_entropy(output.logits, teacher_targets)
 model, state = train_step!(model, batch, loss_fn; forward_fn=model_step, rule=:eprop)
 ```
 
-Runnable sketch: [`examples/hybrid_moe_training.jl`](https://github.com/Limen-Neural/SynapticDistill.jl/blob/main/examples/hybrid_moe_training.jl).
+Runnable sketch: [`examples/hybrid_moe_training.jl`](https://github.com/rmems/SynapticDistill.jl/blob/main/examples/hybrid_moe_training.jl).
 
 ## Related
 
