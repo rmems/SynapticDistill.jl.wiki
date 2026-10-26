@@ -35,19 +35,25 @@ train_step!(model, spikes, loss_fn, model_step; rule=:eprop, kwargs...)
 | `spikes` | `SpikeBatch` |
 | `loss_fn` | `output -> Number` (must be scalar) |
 | `forward_fn` / positional step | `(model, spikes::SpikeBatch) -> output` (**required**) |
-| `rule` | `:eprop` or `:ottt` |
+| `rule` | `:eprop` (default), `:ottt`, or `:surrogate` |
+| `optimizer` | `(W, G) -> …` that **mutates `W` in place** (default SGD, lr `0.001`). The return value is ignored |
+| `traces` | Optional `TraceBatch` from the previous step |
+| `trace_lambda` | Trace leak, default `0.95`, must be in `[0, 1)` |
 
 **Returns:** `(model, TrainingState)`.
 
-### Behavior today (`e986a66`)
+### Behavior today (`7fd5c69`)
 
 1. Validate `forward_fn` is callable (`ArgumentError` if missing / not callable).  
-2. `Zygote.withgradient(model)` around `loss_fn(model_step(m, spikes))`.  
-3. Coerce loss to `Float32`.  
-4. Branch on `rule` — currently prints stub messages for `:eprop` / `:ottt` (full eligibility update not wired).  
-5. Pack `TrainingState(loss=…, gradients=…)`.  
+2. `Zygote.withgradient(model)` around `loss_fn(model_step(m, spikes))`; the model step's output is kept for the rule.  
+3. Loss must be a number; it is coerced to `Float32`.  
+4. Branch on `rule`: `:eprop` calls `update_eprop!`, `:ottt` calls `update_ottt!`, `:surrogate` uses the Zygote gradient. See [Learning Rules](Learning-Rules).  
+5. Apply the update: the weight gradient (the rule matrix, or the Zygote `NamedTuple`'s `weights` field) is converted to `Float32`, reshaped to `size(model.weights)`, and passed to `optimizer(model.weights, G)`.  
+6. Return `(model, TrainingState(loss, traces, gradients))`.
 
-`default_optimizer` is a tiny placeholder lambda, not Optimisers.jl.
+`state.gradients` is the rule-specific gradient (a matrix for `:eprop`/`:ottt`, a Zygote `NamedTuple` for `:surrogate`), not the weight delta and not the exact object passed to the optimizer. A custom optimizer that returns new parameters instead of mutating `W` has no effect.
+
+`default_optimizer(lr=0.001)` is a small in-place SGD closure (`W .-= lr .* G`), not Optimisers.jl.
 
 Unknown `rule` → `error("Unknown training rule: …")`.
 
@@ -59,8 +65,5 @@ Unknown `rule` → `error("Unknown training rule: …")`.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `e986a66` (main, v0.2.0)*
-*Devin DeepWiki: commit `e986a66` · [SynapticDistill.jl](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SynapticDistill.jl?branch=main)*
-
+*Last updated: October 26, 2026*
+*Updated by: Wiki Keeper (Grok Bot), from code at `7fd5c69` (main, v0.2.0; [#44](https://github.com/rmems/SynapticDistill.jl/pull/44))*

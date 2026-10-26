@@ -15,9 +15,9 @@ SynapticDistill.jl/
 │   ├── utils.jl
 │   └── rules/
 │       ├── surrogate.jl     # exported surrogates
-│       ├── eprop.jl         # update_eprop! (placeholder)
-│       ├── ottt.jl          # update_ottt! (placeholder)
-│       └── predictive_eprop.jl  # placeholder (not exported)
+│       ├── eprop.jl         # update_eprop! (linear-readout e-prop)
+│       ├── ottt.jl          # update_ottt! (per-timestep OTTT)
+│       └── predictive_eprop.jl  # empty placeholder (not included)
 ├── examples/
 ├── scripts/                 # standalone tools (e.g. spikenaut_train)
 ├── benchmarks/
@@ -26,16 +26,20 @@ SynapticDistill.jl/
 
 ## Train-step data flow
 
-```text
-SpikeBatch ──► model_step(model, batch) ──► output
-                                              │
-                                         loss_fn(output)  ──► scalar loss
-                                              │
-                                    Zygote.withgradient(model)
-                                              │
-                                    rule branch (:eprop / :ottt)
-                                              │
-                                    TrainingState(loss, gradients, …)
+```mermaid
+flowchart TD
+  B[SpikeBatch] --> M["model_step(model, batch)"]
+  M --> O[output]
+  O --> F["loss_fn(output) → scalar loss"]
+  F --> Z["Zygote.withgradient(model)"]
+  Z --> R{rule}
+  R -->|:eprop| E["update_eprop!(…) → n_out × n_pre"]
+  R -->|:ottt| T["update_ottt!(…) → n_out × n_pre"]
+  R -->|:surrogate| S[Zygote gradient NamedTuple]
+  E --> A["apply_weight_update!: optimizer(model.weights, G) in place"]
+  T --> A
+  S --> A
+  A --> St["TrainingState(loss, traces, gradients)"]
 ```
 
 The package does **not** own neuron models, datasets, IPC, or teacher LLM execution — inject those at the boundary.
@@ -48,8 +52,5 @@ The package does **not** own neuron models, datasets, IPC, or teacher LLM execut
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `e986a66` (main, v0.2.0)*
-*Devin DeepWiki: commit `e986a66` · [SynapticDistill.jl](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SynapticDistill.jl?branch=main)*
-
+*Last updated: October 26, 2026*
+*Updated by: Wiki Keeper (Grok Bot), from code at `7fd5c69` (main, v0.2.0; [#44](https://github.com/rmems/SynapticDistill.jl/pull/44))*

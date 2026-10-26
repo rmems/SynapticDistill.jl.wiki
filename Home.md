@@ -10,7 +10,7 @@
 
 **Version:** 0.2.0 | **Julia:** 1.8+ (CI: 1.12) | **License:** MIT OR Apache-2.0
 
-Framework-agnostic training utilities for pure SNNs or hybrid teacher–student setups. Callers inject a **model step** and **loss**; the package orchestrates a single `train_step!` and provides surrogate helpers and rule stubs.
+Framework-agnostic training utilities for pure SNNs or hybrid teacher–student setups. Callers inject a **model step** and **loss**; the package orchestrates a single `train_step!` and provides surrogate helpers plus e-prop, OTTT and surrogate update rules that write `model.weights` in place.
 
 ## Core philosophy
 
@@ -18,7 +18,7 @@ Framework-agnostic training utilities for pure SNNs or hybrid teacher–student 
 |-----------|---------|
 | Bring any model step | No global `forward` — inject `(model, spikes::SpikeBatch) -> output` |
 | Bring any loss | Pure SNN MSE or distillation CE from a frozen teacher outside the package |
-| Apply any rule | `:eprop`, `:ottt` (stubs today); extend with new rules |
+| Apply any rule | `:eprop`, `:ottt`, `:surrogate`; extend with new rules |
 | Update only the SNN | Hybrid teachers stay frozen in caller code |
 
 ## Public API
@@ -41,7 +41,7 @@ Framework-agnostic training utilities for pure SNNs or hybrid teacher–student 
 | [Architecture](Architecture) | Modules and pipeline |
 | [Data Structures](Data-Structures) | SpikeBatch / TrainingState |
 | [Training Pipeline](Training-Pipeline) | `train_step!` contract |
-| [Learning Rules](Learning-Rules) | e-prop / OTTT status |
+| [Learning Rules](Learning-Rules) | e-prop / OTTT / surrogate rules |
 | [Surrogate Gradients](Surrogate-Gradients) | Surrogate helpers |
 | [Hybrid Distillation](Hybrid-Distillation) | Teacher–student pattern |
 | [Examples and Scripts](Examples-and-Scripts) | examples/ + scripts/ |

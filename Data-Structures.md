@@ -39,7 +39,7 @@ mutable struct TrainingState
 end
 ```
 
-Constructed by `train_step!` after a step (at minimum `loss` + `gradients` from Zygote when AD succeeds).
+Constructed by `train_step!` after a step with `loss`, `traces` (the rule's `TraceBatch`) and `gradients`. `gradients` is the rule-specific gradient: an `n_out × n_pre` matrix for `:eprop` / `:ottt`, or the Zygote `NamedTuple` for `:surrogate`. It is not the weight delta; `train_step!` has already applied the update to `model.weights`.
 
 ## Related
 
