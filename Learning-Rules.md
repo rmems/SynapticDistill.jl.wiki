@@ -24,7 +24,7 @@ Both rules filter the spike train (`n_pre × T`, rows matching `size(model.weigh
 
 `y[t] = λ · y[t-1] + pre[t]`
 
-- `trace_lambda` (λ) defaults to `0.95` and must be finite and in `[0, 1)`; anything else throws `ArgumentError` (λ = 1 would zero every gradient and λ > 1 would flip the update direction).
+- `trace_lambda` (λ) defaults to `0.95`. On `:eprop` and `:ottt` it must be finite and in `[0, 1)`; anything else throws `ArgumentError` from `_presynaptic_traces` (λ = 1 would zero every gradient and λ > 1 would flip the update direction). `:surrogate` never reads `trace_lambda`, so it is not checked there, and the `traces` passed in are returned unchanged in `state.traces`.
 - The averaged and per-timestep traces are scaled by `(1 − λ)` to stay on a firing-rate scale. The carried trace stays unscaled.
 - Carry `state.traces` into the next call as `traces=` so the filter continues across steps (the rule reads `traces.traces.pre`).
 - A spike batch that is a `T × n_pre` matrix is transposed automatically; a square `n_pre × n_pre` batch (with `n_pre > 1`) is rejected because the orientation is ambiguous.

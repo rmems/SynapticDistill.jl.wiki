@@ -38,7 +38,7 @@ train_step!(model, spikes, loss_fn, model_step; rule=:eprop, kwargs...)
 | `rule` | `:eprop` (default), `:ottt`, or `:surrogate` |
 | `optimizer` | `(W, G) -> …` that **mutates `W` in place** (default SGD, lr `0.001`). The return value is ignored |
 | `traces` | Optional `TraceBatch` from the previous step |
-| `trace_lambda` | Trace leak, default `0.95`, must be in `[0, 1)` |
+| `trace_lambda` | Trace leak, default `0.95`; must be finite and in `[0, 1)` on `:eprop`/`:ottt`; ignored (unchecked) by `:surrogate`, which passes `traces` through unchanged |
 
 **Returns:** `(model, TrainingState)`.
 
