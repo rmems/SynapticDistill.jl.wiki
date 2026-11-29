@@ -1,8 +1,10 @@
 # SynapticDistill.jl
 
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/SynapticDistill.jl?branch=main)
+![A broad mesh of neural connections narrows into a compact student mesh and a row of quantized memory cells](assets/wiki-cover.png)
 
-![Wiki hero](assets/hero-16x9.jpg)
+*Wiki cover illustration by Codex (OpenAI).*
+
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/SynapticDistill.jl?branch=main)
 
 **Modular online training for spiking neural networks in Julia — E-prop, OTTT, and more.**
 
