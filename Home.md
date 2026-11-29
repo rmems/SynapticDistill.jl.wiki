@@ -4,8 +4,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 **Modular online training for spiking neural networks in Julia — E-prop, OTTT, and more.**
 
 **Version:** 0.2.0 | **Julia:** 1.8+ (CI: 1.12) | **License:** MIT OR Apache-2.0
@@ -76,11 +74,16 @@ See [`examples/pure_snn_training.jl`](https://github.com/rmems/SynapticDistill.j
 
 Dual-licensed under MIT or Apache-2.0 at your option.
 
-
 ---
 
 *Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
 *Package tip reference: `e986a66` (main, v0.2.0)*
 *Devin DeepWiki: commit `e986a66` · [SynapticDistill.jl](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SynapticDistill.jl?branch=main)*
 
+## Latest documentation refresh
+
+- [Library Q8.8 export](Examples-and-Scripts#library-q88-export)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/SynapticDistill.jl?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/SynapticDistill.jl/tree/a68c533f8166463e7d2b58cc42d33c9df54995c0)
+
+*Wiki updates by Codex (OpenAI).*
